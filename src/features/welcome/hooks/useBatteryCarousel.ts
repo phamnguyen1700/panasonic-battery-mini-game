@@ -77,10 +77,9 @@ export function useBatteryCarousel({ products, config, containerRef, itemRefs, n
       const height = container.clientHeight
       if (!width || !height) return
 
-      const isMobileLayout = Boolean(config.mobileLayout && window.matchMedia('(max-width: 640px)').matches)
-      const layout = isMobileLayout
-        ? config.mobileLayout
-        : config
+      const mobileLayout = config.mobileLayout
+      const isMobileLayout = Boolean(mobileLayout && window.matchMedia('(max-width: 640px)').matches)
+      const layout = isMobileLayout && mobileLayout ? mobileLayout : config
 
       const scaleX = width / layout.referenceSize.width
       const scaleY = height / layout.referenceSize.height

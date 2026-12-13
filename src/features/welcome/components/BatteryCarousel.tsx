@@ -14,7 +14,6 @@ type BatteryCarouselProps = {
 
 export function BatteryCarousel({ products, config, onStopRef }: BatteryCarouselProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
   const itemRefs = useRef<(HTMLDivElement | null)[]>([])
   const nameRef = useRef<HTMLHeadingElement>(null)
   const registerItem = useCallback((index: number, element: HTMLDivElement | null) => {

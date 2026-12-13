@@ -8,7 +8,7 @@ import { AnswerFeedback } from './AnswerFeedback'
 import { QuizCountdown } from './QuizCountdown'
 import { QuestionText } from './QuestionText'
 
-export function QuizStage({ battery, question, submittedAnswers, assets, onSubmit, onRetry, onReplay }: { battery: BatteryProduct; question: QuizQuestion; submittedAnswers: SubmittedAnswer[]; assets: { background: string }; onSubmit: (answer: SubmittedAnswer) => void; onRetry: () => void; onReplay: () => void }) {
+export function QuizStage({ question, submittedAnswers, assets, onSubmit, onRetry, onReplay }: { battery: BatteryProduct; question: QuizQuestion; submittedAnswers: SubmittedAnswer[]; assets: { background: string }; onSubmit: (answer: SubmittedAnswer) => void; onRetry: () => void; onReplay: () => void }) {
   const [selected, setSelected] = useState<AnswerId | null>(null)
   const [feedback, setFeedback] = useState<boolean | null>(null)
   const [showCorrectResult, setShowCorrectResult] = useState(false)

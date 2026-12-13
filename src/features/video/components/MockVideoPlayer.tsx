@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { Volume2 } from 'lucide-react'
 import { AssetImage } from '../../../components/shared/AssetImage'
 import type { BatteryProduct } from '../../../game/types'
 
