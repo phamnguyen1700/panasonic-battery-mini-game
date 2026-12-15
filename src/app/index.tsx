@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useGameState } from '../game/hooks'
 import { BATTERIES, WelcomeFeature } from '../features/welcome'
-import { MagicHatFeature } from '../features/magic-hat'
+import { BatteryChargeFeature } from '../features/battery-charge'
 import { VideoFeature } from '../features/video'
 import { QuizFeature } from '../features/quiz'
 import { GameLayout } from './components/GameLayout'
@@ -20,7 +20,7 @@ export default function App() {
   const selectBattery = (batteryId: BatteryId) => dispatch({ type: 'SELECT_BATTERY', batteryId })
   const scenes = {
     welcome: <WelcomeFeature onStart={() => dispatch({ type: 'START_GAME' })} />,
-    'magic-hat': <MagicHatFeature battery={selectedBattery} onSelectBattery={selectBattery} onRevealComplete={() => dispatch({ type: 'REVEAL_COMPLETE' })} />, 
+    'battery-charge': <BatteryChargeFeature battery={selectedBattery} onSelectBattery={selectBattery} onRevealComplete={() => dispatch({ type: 'REVEAL_COMPLETE' })} />,
     video: <VideoFeature battery={selectedBattery} onComplete={() => dispatch({ type: 'VIDEO_COMPLETE' })} />,
     quiz: selectedBattery ? <QuizFeature battery={selectedBattery} submittedAnswers={game.submittedAnswers} onSubmit={(answer) => dispatch({ type: 'SUBMIT_ANSWER', answer })} onRetry={() => dispatch({ type: 'RETRY_ANSWER' })} onReplay={() => dispatch({ type: 'RESET_GAME' })} /> : null,
   }

@@ -1,5 +1,5 @@
 export type BatteryId = 'evolta' | 'alkaline' | 'super-saver-alkaline' | 'eneloop-pro' | 'eneloop' | 'button-cell'
-export type GameScene = 'welcome' | 'magic-hat' | 'video' | 'quiz'
+export type GameScene = 'welcome' | 'battery-charge' | 'video' | 'quiz'
 export type AnswerId = 'A' | 'B' | 'C' | 'D'
 
 export interface BatteryProduct {
