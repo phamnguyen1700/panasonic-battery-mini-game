@@ -7,7 +7,7 @@ import { BATTERY_TOPICS } from '../../../game/batteryTopics'
 import type { BatteryId, BatteryProduct } from '../../../game/types'
 import { LottieWand } from './LottieWand'
 
-type HatAssets = { background: string; hat: string; shadow: string; particle: string; spark: string }
+type HatAssets = { hat: string; shadow: string; particle: string; spark: string }
 const timing = { wandLead: 0.65, anticipation: 0.2, bounce: 0.8, emerge: 0.8, hold: 0.7 }
 export function MagicHatStage({ assets, battery, onSelectBattery, onRevealComplete }: { assets: HatAssets; battery: BatteryProduct | null; onSelectBattery: (id: BatteryId) => void; onRevealComplete: () => void }) {
   const stage = useRef<HTMLDivElement>(null)
@@ -49,7 +49,7 @@ export function MagicHatStage({ assets, battery, onSelectBattery, onRevealComple
       .to(scoped('.battery-emerge'), { y: -10, rotate: -1, duration: timing.hold * 0.48, repeat: 1, yoyo: true, ease: 'sine.inOut' }, '<')
       .to(stage.current, { autoAlpha: 0, scale: 1.03, duration: 0.32, delay: 0.12 })
   }
-  return <section ref={stage} className="hat-scene" style={{ backgroundImage: `url(${assets.background})` }}>
+  return <section ref={stage} className="hat-scene">
         <GuidedMascot className="mascot-wrap hat-mascot" bubbleClassName="welcome-guide-bubble" src="/mock-assets/mascot/mascot.png" alt="Panasonic mascot" guideText={"Ch\u1ECDn 1 \u0111\u1ec1 t\u00e0i t\u1eeb trong chi\u1ebfc m\u0169 n\u00e0y nh\u00e9"} />
     <div className="scene-heading hat-heading"><h1>{battery ? `${battery.name} - ${BATTERY_TOPICS[battery.id]}` : 'Chi\u1ebfc m\u0169 \u0111\u1ec1 t\u00e0i'}</h1>{!battery && <p>Bấm vào để tiếp tục</p>}</div>
     <div className={`hat-stage${busy ? ' is-active' : ''}`}>

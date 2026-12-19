@@ -9,7 +9,7 @@ type ElectricBorderProps = {
   active?: boolean
 }
 
-export function ElectricBorder({ children, color = '#7df9ff', speed = 1, thickness = 2, borderRadius = 16, active = true }: ElectricBorderProps) {
+export function ElectricBorder({ children, color = '#f2b900', speed = 1, thickness = 2, borderRadius = 16, active = true }: ElectricBorderProps) {
   const filterId = `electric-border-${useId().replace(/:/g, '')}`
   const root = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })

@@ -44,8 +44,10 @@ export function ActionButton({ children, className = '', icon, type = 'button', 
         setPressed(false)
       }}
     >
-      <span>{children}</span>
-      {icon}
+      <span className="start-button-face">
+        <span>{children}</span>
+        {icon}
+      </span>
     </button>
   )
 }

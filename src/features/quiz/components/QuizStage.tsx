@@ -8,7 +8,7 @@ import { AnswerFeedback } from './AnswerFeedback'
 import { QuizCountdown } from './QuizCountdown'
 import { QuestionText } from './QuestionText'
 
-export function QuizStage({ question, submittedAnswers, assets, onSubmit, onRetry, onReplay }: { battery: BatteryProduct; question: QuizQuestion; submittedAnswers: SubmittedAnswer[]; assets: { background: string }; onSubmit: (answer: SubmittedAnswer) => void; onRetry: () => void; onReplay: () => void }) {
+export function QuizStage({ question, submittedAnswers, onSubmit, onRetry, onReplay }: { battery: BatteryProduct; question: QuizQuestion; submittedAnswers: SubmittedAnswer[]; onSubmit: (answer: SubmittedAnswer) => void; onRetry: () => void; onReplay: () => void }) {
   const [selected, setSelected] = useState<AnswerId | null>(null)
   const [feedback, setFeedback] = useState<boolean | null>(null)
   const [showCorrectResult, setShowCorrectResult] = useState(false)
@@ -47,7 +47,7 @@ export function QuizStage({ question, submittedAnswers, assets, onSubmit, onRetr
     setFeedback(isCorrect)
   }
 
-  return <section className="quiz-scene" ref={panel} style={{ backgroundImage: `url(${assets.background})` }}>
+  return <section className="quiz-scene" ref={panel}>
     {countdown !== null && <QuizCountdown count={countdown}/>}
     <GuidedMascot className="mascot-wrap quiz-mascot-outside" bubbleClassName="welcome-guide-bubble" src="/mock-assets/mascot/mascot.png" alt="Panasonic mascot" guideText={"Ch\u1ECDn \u0111\u00E1p \u00E1n b\u1EA1n ngh\u0129 l\u00E0 \u0111\u00FAng nh\u00E9!"} />
     <div className="quiz-panel">

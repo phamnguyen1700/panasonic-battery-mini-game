@@ -7,15 +7,13 @@ import { StartButton } from './StartButton'
 import type { BatteryProduct } from '../../../game/types'
 import type { BatteryCarouselConfig } from '../hooks/useBatteryCarousel'
 
-type Assets = { mascot: string; background: string }
 type WelcomeStageProps = {
   products: BatteryProduct[]
-  assets: Assets
   carouselConfig: BatteryCarouselConfig
   onStart: () => void
 }
 
-export function WelcomeStage({ products, assets, carouselConfig, onStart }: WelcomeStageProps) {
+export function WelcomeStage({ products, carouselConfig, onStart }: WelcomeStageProps) {
   const root = useRef<HTMLElement>(null)
   const [locked, setLocked] = useState(false)
   const stopCarouselRef = useRef<(() => void) | null>(null)
@@ -39,14 +37,16 @@ export function WelcomeStage({ products, assets, carouselConfig, onStart }: Welc
     if (locked) return
     setLocked(true)
     stopCarouselRef.current?.()
-    gsap.to(root.current, { scale: 1.025, autoAlpha: 0, duration: 0.35, onComplete: onStart })
+    window.setTimeout(() => {
+      gsap.to(root.current, { scale: 1.025, autoAlpha: 0, duration: 0.35, onComplete: onStart })
+    }, 180)
   }
 
   return (
-    <section ref={root} className="welcome-stage" style={{ backgroundImage: `url(${assets.background})` }}>
+    <section ref={root} className="welcome-stage">
       <GameTitle />
       <div className="showcase-area">
-        <Mascot src={assets.mascot} />
+        <Mascot src="/mock-assets/mascot/mascot.png" />
         <BatteryCarousel
           products={products}
           config={carouselConfig}

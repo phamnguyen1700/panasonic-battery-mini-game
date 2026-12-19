@@ -15,9 +15,6 @@ export function ChargeEnergy({ layer }: { layer: 'back' | 'front' }) {
       <g clipPath={`url(#${clipId})`}>
         <path className="charge-orbit-guide" d={orbitPath} />
         <path className={`charge-orbit-trail charge-orbit-trail-${index}`} d={orbitPath} />
-        <circle className="charge-orbit-spark" r="5">
-          <animateMotion path={orbitPath} dur={index === 0 ? '1.4s' : '1.9s'} repeatCount="indefinite" />
-        </circle>
       </g>
     </g>)}
   </svg>

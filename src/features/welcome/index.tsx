@@ -4,7 +4,7 @@ import type { BatteryCarouselConfig } from './hooks/useBatteryCarousel'
 
 export const BATTERIES: BatteryProduct[] = [
   { id: 'evolta', name: 'Evolta', image: '/mock-assets/batteries/evolta.png', descriptor: 'Sức mạnh bền bỉ', accent: 'gold' },
-  { id: 'alkaline', name: 'Alkaline', image: '/mock-assets/batteries/alkaline.svg', descriptor: 'Năng lượng mỗi ngày', accent: 'yellow' },
+  { id: 'alkaline', name: 'Alkaline', image: '/mock-assets/batteries/alkaline.png', descriptor: 'Năng lượng mỗi ngày', accent: 'yellow' },
   { id: 'super-saver-alkaline', name: 'Super Saver Alkaline', image: '/mock-assets/batteries/super-saver-alkaline.png', descriptor: 'Hiệu năng tiết kiệm', accent: 'yellow' },
   { id: 'eneloop-pro', name: 'eneloop pro', image: '/mock-assets/batteries/eneloop-pro.png', descriptor: 'Sẵn sàng cho cường độ cao', accent: 'navy' },
   { id: 'eneloop', name: 'eneloop', image: '/mock-assets/batteries/eneloop.png', descriptor: 'Pin sạc cho cuộc sống', accent: 'blue' },
@@ -62,11 +62,6 @@ const carouselConfig: BatteryCarouselConfig = {
   },
 }
 
-const welcomeAssets = {
-  mascot: '/mock-assets/mascot/mascot.png',
-  background: '/mock-assets/backgrounds/welcome.svg',
-}
-
 export function WelcomeFeature({ onStart }: { onStart: () => void }) {
-  return <WelcomeStage products={BATTERIES} assets={welcomeAssets} carouselConfig={carouselConfig} onStart={onStart} />
+  return <WelcomeStage products={BATTERIES} carouselConfig={carouselConfig} onStart={onStart} />
 }

@@ -5,7 +5,7 @@ import type { BatteryChargeFeatureProps } from '../index'
 
 export const CHARGE_LEVELS = 6
 export type ChargePhase = 'idle' | 'charging' | 'revealing'
-const timing = { fill: 0.32, lift: 0.14, land: 0.24, reveal: 0.6, hold: 1.5 }
+const timing = { fill: 0.1, lift: 0.04, land: 0.07, reveal: 0.35, hold: 1.5 }
 
 export function useBatteryCharge({ battery, onSelectBattery, onRevealComplete }: BatteryChargeFeatureProps, stage: RefObject<HTMLElement | null>) {
   const [level, setLevel] = useState(0)
